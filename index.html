@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2f190f" />
+    <title>Starbrew Coffeeshop — Loyalty &amp; 5-Stamp Pass</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/splash.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body>
+    <!-- Opening Coffee-Drip Intro Overlay -->
+    <div id="splash-overlay" class="splash-overlay" role="dialog" aria-modal="true" aria-label="Starbrew Coffeeshop welcome">
+      <div class="splash-wave-wrap" aria-hidden="true">
+        <svg class="splash-wave-svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="dripCoffeeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#140a05" />
+              <stop offset="65%" stop-color="#4e2915" />
+              <stop offset="100%" stop-color="#8b4d25" />
+            </linearGradient>
+          </defs>
+          <path
+            fill="url(#dripCoffeeGrad)"
+            d="M0,0 L1440,0 L1440,86 C1375,112 1335,172 1280,172 C1225,172 1205,94 1140,94 C1075,94 1045,190 990,190 C935,190 915,105 855,105 C795,105 770,204 715,204 C660,204 635,100 570,100 C505,100 475,180 420,180 C365,180 340,96 275,96 C210,96 180,165 125,165 C70,165 40,104 0,118 Z"
+          />
+        </svg>
+      </div>
+
+      <div class="splash-droplets" aria-hidden="true">
+        <span class="droplet droplet--1"></span>
+        <span class="droplet droplet--2"></span>
+        <span class="droplet droplet--3"></span>
+        <span class="droplet droplet--4"></span>
+        <span class="droplet droplet--5"></span>
+      </div>
+
+      <div class="splash-content">
+        <div class="splash-logo-ring">
+          <img src="./assets/starbrew-logo.jpg" alt="Starbrew Coffeeshop emblem" class="splash-logo-img" />
+        </div>
+        <p class="splash-kicker">Specialty Roastery</p>
+        <h1 class="splash-title">STARBREW</h1>
+        <p class="splash-tagline">
+          Crafted pour-overs, warm espresso, and a 5-stamp loyalty pass rewarded on every cup.
+        </p>
+        <button id="enter-lounge-btn" type="button" class="splash-enter-btn">
+          Enter Loyalty Lounge
+        </button>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="brand-lockup">
+            <img src="./assets/starbrew-logo.jpg" alt="Starbrew Coffeeshop" class="brand-avatar" />
+            <div class="brand-text">
+              <p class="brand-name">Starbrew Coffeeshop</p>
+              <p class="brand-sub">5-Stamp Loyalty Pass</p>
+            </div>
+          </div>
+
+          <button id="replay-intro-btn" type="button" class="btn btn--ghost">
+            Replay Drip Intro
+          </button>
+        </div>
+      </header>
+
+      <div class="status-banner-wrap" aria-live="polite">
+        <div id="status-banner" class="status-banner" hidden>
+          <span id="status-banner-text"></span>
+        </div>
+      </div>
+
+      <main class="main-content">
+        <!-- Left Column: Member Registration / Active Member + 5-Stamp Card -->
+        <div class="col-stack">
+          <!-- Registration / Switch Member Card -->
+          <section id="auth-card" class="card" aria-labelledby="auth-card-title">
+            <div class="card-header">
+              <div>
+                <h2 id="auth-card-title" class="card-title">Join or Look Up Member</h2>
+                <p class="card-subtitle">
+                  New members immediately receive their <strong>1st welcome point</strong> (1 / 5).
+                </p>
+              </div>
+            </div>
+
+            <form id="member-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="member-name" class="field-label">Full Name</label>
+                <input
+                  id="member-name"
+                  name="name"
+                  type="text"
+                  class="field-input"
+                  placeholder="e.g. Maya Lin"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label for="member-phone" class="field-label">Phone Number</label>
+                <input
+                  id="member-phone"
+                  name="phone"
+                  type="tel"
+                  class="field-input tabular-nums"
+                  placeholder="e.g. (555) 234-5678"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  required
+                />
+              </div>
+
+              <p id="form-error" class="form-error" hidden></p>
+
+              <button id="register-submit-btn" type="submit" class="btn btn--primary btn--full">
+                Join &amp; Claim 1st Welcome Point
+              </button>
+            </form>
+
+            <div id="saved-members-wrap" class="saved-members" hidden>
+              <p class="saved-members-label">Returning Members on This Device</p>
+              <div id="saved-members-list" class="member-pill-list"></div>
+            </div>
+          </section>
+
+          <!-- Digital 5-Stamp Pass Card -->
+          <section id="pass-card" class="card card--latte" aria-labelledby="pass-card-title" hidden>
+            <div class="active-member-bar">
+              <div>
+                <p id="active-member-name" class="active-member-name"></p>
+                <p id="active-member-phone" class="active-member-phone tabular-nums"></p>
+              </div>
+              <button id="switch-member-btn" type="button" class="btn btn--ghost">
+                Switch / New Member
+              </button>
+            </div>
+
+            <div class="card-header">
+              <div>
+                <h2 id="pass-card-title" class="card-title">Your 5-Stamp Pass</h2>
+                <p class="card-subtitle">Collect 5 stamps to unlock 20% off or any free coffee.</p>
+              </div>
+              <span id="points-badge" class="points-badge tabular-nums">1 / 5 Points</span>
+            </div>
+
+            <div id="stamps-grid" class="stamps-grid" aria-label="Loyalty stamps progress"></div>
+
+            <p id="stamp-progress-note" class="stamp-progress-note"></p>
+
+            <!-- Reward Selection at 5 / 5 -->
+            <div id="reward-panel" class="reward-panel" hidden>
+              <h3 class="reward-panel-title">5 / 5 Stamps Complete — Choose Your Reward</h3>
+              <p class="reward-panel-desc">
+                Select a reward below to generate a barista voucher code and start your next pass.
+              </p>
+              <div class="reward-actions">
+                <button id="claim-discount-btn" type="button" class="btn btn--emerald">
+                  Claim 20% Discount
+                </button>
+                <button id="claim-coffee-btn" type="button" class="btn btn--caramel">
+                  Claim Any Free Coffee
+                </button>
+              </div>
+            </div>
+
+            <!-- Latest Redemption Voucher -->
+            <div id="voucher-box" class="voucher-box" hidden>
+              <p class="voucher-label">Active Redemption Voucher</p>
+              <div class="voucher-row">
+                <span id="voucher-code" class="voucher-code"></span>
+                <button id="copy-voucher-btn" type="button" class="btn btn--secondary">
+                  Copy Code
+                </button>
+              </div>
+              <p id="voucher-meta" class="voucher-meta tabular-nums"></p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Camera / Bill Upload + Activity Log -->
+        <div class="col-stack">
+          <section class="card" aria-labelledby="bill-card-title">
+            <div class="card-header">
+              <div>
+                <h2 id="bill-card-title" class="card-title">Scan or Upload Bill (+1 Point)</h2>
+                <p class="card-subtitle">
+                  Snap your Starbrew receipt or choose a photo to stamp your pass.
+                </p>
+              </div>
+            </div>
+
+            <div class="camera-actions">
+              <label for="bill-file-input" class="file-upload-label">
+                <span>Upload Bill Photo</span>
+              </label>
+              <input
+                id="bill-file-input"
+                type="file"
+                accept="image/*"
+                capture="environment"
+                class="sr-only-input"
+              />
+
+              <button id="open-camera-btn" type="button" class="btn btn--secondary">
+                Open Camera
+              </button>
+            </div>
+
+            <p id="camera-feedback" class="helper-note" hidden></p>
+
+            <!-- Live Camera View -->
+            <div id="camera-stage" class="camera-stage" hidden>
+              <video id="camera-video" class="camera-video" autoplay playsinline muted></video>
+              <div class="camera-stage-controls">
+                <button id="capture-photo-btn" type="button" class="btn btn--caramel" style="flex: 1">
+                  Capture Bill Photo
+                </button>
+                <button id="close-camera-btn" type="button" class="btn btn--secondary">
+                  Close
+                </button>
+              </div>
+            </div>
+
+            <!-- Bill Preview -->
+            <div id="bill-preview-wrap" class="bill-preview-wrap" hidden>
+              <div class="bill-preview-header">
+                <span id="bill-preview-name">Receipt ready</span>
+                <button id="clear-bill-btn" type="button" class="btn btn--ghost" style="min-height: 44px">
+                  Remove
+                </button>
+              </div>
+              <img id="bill-preview-img" class="bill-preview-img" alt="Uploaded Starbrew receipt preview" />
+            </div>
+
+            <button id="mark-point-btn" type="button" class="btn btn--primary btn--full" disabled>
+              Mark Loyalty Point From Bill
+            </button>
+          </section>
+
+          <section class="card" aria-labelledby="activity-card-title">
+            <div class="card-header">
+              <div>
+                <h2 id="activity-card-title" class="card-title">Loyalty Activity</h2>
+                <p class="card-subtitle">Timestamped stamps and reward redemptions.</p>
+              </div>
+            </div>
+
+            <ul id="activity-list" class="activity-list"></ul>
+            <p id="activity-empty" class="empty-state">
+              Sign in or register as a member to see your stamp history.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

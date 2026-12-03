@@ -1,0 +1,46 @@
+:root {
+  /* Warm Specialty Coffeeshop Palette */
+  --bg-cream: #faf4ec;
+  --bg-cream-soft: #fffaf3;
+  --surface-card: #fffdf9;
+  --surface-latte: #f3e7d8;
+  --surface-latte-hover: #ead9c5;
+
+  --border-warm: rgba(59, 35, 22, 0.14);
+  --border-strong: rgba(59, 35, 22, 0.24);
+
+  --ink-espresso: #23160f;
+  --ink-muted: #6b5346;
+  --ink-roast: #6f4228;
+
+  --accent-caramel: #c47d3b;
+  --accent-gold: #e0a458;
+  --accent-emerald: #246a49;
+  --accent-emerald-soft: rgba(36, 106, 73, 0.12);
+  --accent-danger: #9e3329;
+  --accent-danger-soft: rgba(158, 51, 41, 0.1);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(35, 22, 15, 0.05);
+  --shadow-md: 0 8px 24px rgba(35, 22, 15, 0.08);
+  --shadow-lg: 0 16px 40px rgba(29, 16, 10, 0.14);
+
+  /* Touch Target Minimum */
+  --tap-min: 48px;
+
+  /* Safe Area Insets */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}

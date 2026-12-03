@@ -1,0 +1,233 @@
+/* Opening Coffee-Drip Intro Overlay */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  width: 100%;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(24px + var(--safe-top)) calc(20px + var(--safe-right)) calc(28px + var(--safe-bottom)) calc(20px + var(--safe-left));
+  background: linear-gradient(165deg, #1d100a 0%, #2f190f 52%, #3f2214 100%);
+  color: #fffaf3;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.splash-overlay.is-hidden {
+  transform: translate3d(0, -105%, 0);
+  pointer-events: none;
+}
+
+.splash-overlay.is-instant {
+  transition: none;
+}
+
+/* Top SVG Liquid Coffee Wave */
+.splash-wave-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.splash-wave-svg {
+  display: block;
+  width: 100%;
+  height: clamp(96px, 18vh, 165px);
+  transform-origin: top center;
+  animation: waveDropIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered Falling Espresso Droplets (GPU-only: transform + opacity) */
+.splash-droplets {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.droplet {
+  position: absolute;
+  top: clamp(64px, 12vh, 110px);
+  width: 14px;
+  height: 20px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 35% 30%, #e0a458 0%, #c47d3b 35%, #5c2e14 85%);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.droplet--1 {
+  left: 16%;
+  animation: dripFall 1.85s cubic-bezier(0.45, 0, 0.85, 0.6) 0.15s infinite;
+}
+
+.droplet--2 {
+  left: 34%;
+  width: 11px;
+  height: 16px;
+  animation: dripFall 2.05s cubic-bezier(0.45, 0, 0.85, 0.6) 0.55s infinite;
+}
+
+.droplet--3 {
+  left: 52%;
+  width: 16px;
+  height: 22px;
+  animation: dripFall 1.75s cubic-bezier(0.45, 0, 0.85, 0.6) 0.3s infinite;
+}
+
+.droplet--4 {
+  left: 70%;
+  width: 12px;
+  height: 17px;
+  animation: dripFall 2.1s cubic-bezier(0.45, 0, 0.85, 0.6) 0.75s infinite;
+}
+
+.droplet--5 {
+  left: 84%;
+  width: 10px;
+  height: 15px;
+  animation: dripFall 1.9s cubic-bezier(0.45, 0, 0.85, 0.6) 0.45s infinite;
+}
+
+/* Splash Center Content */
+.splash-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 360px;
+  animation: splashFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.splash-logo-ring {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-caramel));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  margin-bottom: 20px;
+}
+
+.splash-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.splash-kicker {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.splash-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #fffaf3;
+  margin: 0 0 10px;
+  line-height: 1.1;
+}
+
+.splash-tagline {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: rgba(255, 250, 243, 0.82);
+  margin: 0 0 28px;
+}
+
+.splash-enter-btn {
+  min-height: var(--tap-min);
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(224, 164, 88, 0.55);
+  background: linear-gradient(135deg, #c47d3b 0%, #e0a458 100%);
+  color: #1d100a;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.splash-enter-btn:hover {
+  filter: brightness(1.06);
+}
+
+.splash-enter-btn:active {
+  transform: scale(0.97);
+}
+
+@keyframes waveDropIn {
+  0% {
+    transform: translate3d(0, -28px, 0) scaleY(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes dripFall {
+  0% {
+    transform: translate3d(0, -10px, 0) scale(0.75);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 220px, 0) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes splashFadeUp {
+  0% {
+    transform: translate3d(0, 18px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-wave-svg,
+  .droplet,
+  .splash-content {
+    animation: none;
+  }
+  .droplet {
+    opacity: 0;
+  }
+  .splash-overlay {
+    transition: opacity 0.25s ease;
+  }
+}
